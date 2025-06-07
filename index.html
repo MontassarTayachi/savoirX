@@ -3,322 +3,1105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapport de Projet : Application de Gestion de Formation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <title>Training Management System - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --bg-light: #f8fafc;
+            --bg-dark: #1a202c;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-light: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
         body {
-            font-family: 'Montserrat', Arial, sans-serif;
-            background: #f8f8ff;
-            color: #222;
-            margin: 0;
-            padding: 0 0 40px 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
-        .cover {
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: var(--shadow-light);
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        .lang-btn.active {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: var(--gradient-light);
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="300" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
             text-align: center;
-            padding: 60px 20px 40px 20px;
-            background: linear-gradient(135deg, #e3f0ff 0%, #f8f8ff 100%);
-            border-bottom: 2px solid #2980b9;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
         }
-        .cover h1 {
-            font-size: 2.6em;
-            color: #2b547e;
-            margin-bottom: 0.2em;
-        }
-        .cover h3 {
-            font-size: 1.4em;
-            color: #2980b9;
-            margin-top: 0;
-        }
-        .cover .authors {
-            margin: 30px 0 10px 0;
-            font-size: 1.1em;
-        }
-        .cover .year {
-            font-weight: bold;
-            color: #b7950b;
-            margin-top: 10px;
-        }
-        main {
-            max-width: 900px;
-            margin: 30px auto;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px #0001;
-            padding: 36px 32px 32px 32px;
-        }
-        h2, h3, h4 {
-            color: #2b547e;
-        }
-        ul, ol {
-            margin-left: 25px;
-        }
-        img.diagram {
-            display: block;
-            margin: 18px auto;
-            max-width: 100%;
-            border: 1px solid #2980b9;
-            border-radius: 6px;
-            background: #f8f8ff;
-        }
-        .section-title {
-            border-left: 6px solid #2980b9;
-            padding-left: 14px;
-            margin-top: 40px;
-            margin-bottom: 18px;
-            font-size: 1.5em;
-            background: linear-gradient(90deg, #e3f0ff 0%, #fff 100%);
-        }
-        .annexes {
-            margin-top: 35px;
-            font-style: italic;
-            color: #888;
-        }
-        .capture-block {
+
+        .project-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
             margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
-        .toc-nav {
-            background: linear-gradient(90deg, #e3f0ff 0%, #fff 100%);
-            border: 1.5px solid #2980b9;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #0001;
-            max-width: 420px;
-            margin: 32px auto 40px auto;
-            padding: 22px 30px 18px 30px;
-            text-align: left;
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        .toc-title {
-            font-weight: bold;
-            color: #2b547e;
-            font-size: 1.25em;
-            margin-bottom: 13px;
-            letter-spacing: 1px;
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            font-weight: 300;
         }
-        .toc-list {
+
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .card ul {
             list-style: none;
-            padding-left: 0;
+            padding: 0;
+        }
+
+        .card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Architecture Section */
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .arch-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid var(--primary);
+        }
+
+        .arch-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Diagrams */
+        .diagrams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .diagram-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .diagram-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .diagram-header {
+            padding: 20px;
+            background: var(--gradient-light);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .diagram-header h4 {
+            color: var(--primary);
+            font-weight: 600;
             margin: 0;
         }
-        .toc-list li {
-            margin-bottom: 8px;
+
+        .diagram-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
         }
-        .toc-list li a {
-            color: #2980b9;
+
+        .diagram-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .open-image-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(102, 126, 234, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .diagram-image-container:hover .open-image-btn {
+            opacity: 1;
+        }
+
+        .open-image-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Screenshots */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .screenshot-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .screenshot-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .screenshot-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .screenshot-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .screenshot-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .screenshot-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
             text-decoration: none;
-            font-size: 1.08em;
-            padding-left: 5px;
-            transition: color 0.2s;
+            transition: all 0.3s ease;
         }
-        .toc-list li a:hover {
-            color: #174c7c;
-            text-decoration: underline;
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
-        .toc-list ul.toc-sub {
-            margin-top: 3px;
-            margin-bottom: 5px;
-            margin-left: 18px;
-            padding-left: 14px;
-            border-left: 2px solid #b2c6e2;
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tech-stack {
+                gap: 15px;
+            }
+
+            .tech-item {
+                font-size: 12px;
+                padding: 8px 15px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagrams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+            }
         }
-        .toc-list ul.toc-sub li {
-            margin-bottom: 3px;
-            font-size: 0.98em;
+
+        /* Hidden class for language switching */
+        .hidden {
+            display: none !important;
         }
-        .toc-list ul.toc-sub li a {
-            color: #2262a8;
-            font-size: 1em;
-            padding-left: 2px;
-        }
-        .archi-section {
-            margin-bottom: 18px;
-        }
-        .archi-section h3 {
-            color: #174c7c;
-            margin-top: 10px;
-            margin-bottom: 7px;
-            font-size: 1.15em;
-            font-weight: bold;
-        }
-        .archi-section ul {
-            margin-left: 18px;
-            margin-bottom: 0;
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
 <body>
-    <div class="cover">
-        <div style="display: flex; justify-content: center;">
-            <img src="images/utm.png" alt="Université de Tunis El Manar" style="max-width: 200px; margin-bottom: 18px; display: block; margin-left: auto; margin-right: auto;"/>
-            <img src="images/isi.png" alt="Institut Supérieur d'Informatique" style="max-width: 220px; margin-bottom: 24px; display: block; margin-left: auto; margin-right: auto;"/>
-        </div>
-        <h1>Application de Gestion de Formation</h1>
-        <h3>Mini Projet - Base de Données</h3>
-        <div class="authors">
-            <strong>Réalisé par :</strong><br>
-            Montassar Tayachi<br>
-            Nermine Bouzidi<br>
-            <span style="font-weight:bold">Classe : 1ING4</span>
-        </div>
-        <div class="year">Année universitaire 2024/2025</div>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button class="lang-btn active" onclick="switchLanguage('fr')">FR</button>
+        <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
     </div>
-    <main>
-        <nav class="toc-nav">
-            <div class="toc-title">Sommaire</div>
-            <ul class="toc-list">
-                <li><a href="#introduction">Introduction</a></li>
-                <li><a href="#objectifs">Objectifs du Projet</a></li>
-                <li><a href="#analyse">Analyse des Besoins</a>
-                  <ul class="toc-sub">
-                    <li><a href="#acteurs">Acteurs principaux</a></li>
-                    <li><a href="#fonctionnalites">Principales fonctionnalités</a></li>
-                  </ul>
-                </li>
-                <li><a href="#architecture">Architecture technique</a>
-                    <ul class="toc-sub">            
-                        <li><a href="#env-materiel">Environnements de développement matériel</a></li>
-                        <li><a href="#env-logiciel">Environnements de développement logiciel</a></li>
-                        <li><a href="#logiciels-utilises">Les logiciels utilisés</a></li>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="project-badge" data-fr="Projet Portfolio" data-en="Portfolio Project">Projet Portfolio</div>
+            <h1 data-fr="Système de Gestion de Formation" data-en="Training Management System">Système de Gestion de Formation</h1>
+            <p class="hero-subtitle" data-fr="Application Web Full-Stack pour la gestion complète des formations professionnelles" data-en="Full-Stack Web Application for comprehensive professional training management">Application Web Full-Stack pour la gestion complète des formations professionnelles</p>
+            <p class="hero-description" data-fr="Une solution moderne et sécurisée développée pour automatiser la gestion des formations, des participants, et des formateurs au sein du centre 'Excellent Training' de Green Building." data-en="A modern and secure solution developed to automate the management of training programs, participants, and trainers within Green Building's 'Excellent Training' center.">Une solution moderne et sécurisée développée pour automatiser la gestion des formations, des participants, et des formateurs au sein du centre "Excellent Training" de Green Building.</p>
+            
+            <div class="cta-buttons">
+                <a href="#features" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    <span data-fr="Découvrir le projet" data-en="Explore Project">Découvrir le projet</span>
+                </a>
+                <a href="#architecture" class="btn btn-outline">
+                    <i class="fas fa-code"></i>
+                    <span data-fr="Architecture technique" data-en="Technical Architecture">Architecture technique</span>
+                </a>
+            </div>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-react"></i>
+                    React.js
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-leaf"></i>
+                    Spring Boot
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    PostgreSQL
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-shield-alt"></i>
+                    Spring Security
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-css3-alt"></i>
+                    Tailwind CSS
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Project Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">4</span>
+                <span class="stat-label" data-fr="Types d'utilisateurs" data-en="User Types">Types d'utilisateurs</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">15+</span>
+                <span class="stat-label" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5</span>
+                <span class="stat-label" data-fr="Diagrammes UML" data-en="UML Diagrams">Diagrammes UML</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">2</span>
+                <span class="stat-label" data-fr="Mois de développement" data-en="Months Development">Mois de développement</span>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Fonctionnalités Principales" data-en="Key Features">Fonctionnalités Principales</h2>
+                <p class="section-subtitle" data-fr="Une solution complète pour la gestion moderne des formations professionnelles" data-en="A comprehensive solution for modern professional training management">Une solution complète pour la gestion moderne des formations professionnelles</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 data-fr="Gestion Multi-Rôles" data-en="Multi-Role Management">Gestion Multi-Rôles</h3>
+                    <ul>
+                        <li data-fr="Administrateur système complet" data-en="Complete system administrator">Administrateur système complet</li>
+                        <li data-fr="Responsable centre avec analytics" data-en="Center manager with analytics">Responsable centre avec analytics</li>
+                        <li data-fr="Utilisateur simple pour gestion courante" data-en="Simple user for daily management">Utilisateur simple pour gestion courante</li>
+                        <li data-fr="Formateur avec outils pédagogiques" data-en="Trainer with pedagogical tools">Formateur avec outils pédagogiques</li>
                     </ul>
-                </li>
-                <li><a href="#modelisation">Modélisation UML</a>
-                  <ul class="toc-sub">
-                    <li><a href="#usecase">Diagramme de cas d'utilisation</a></li>
-                    <li><a href="#classes">Diagramme de classes</a></li>
-                    <li><a href="#sequence">Diagrammes de séquence</a></li>
-                  </ul>
-                </li>
-                <li><a href="#conclusion">Conclusion</a></li>
-                <li><a href="#annexes">Annexes : Captures d’écran</a></li>
-            </ul>
-        </nav>
-        <h2 class="section-title" id="introduction">1. Introduction</h2>
-        <p>La formation professionnelle continue est essentielle pour l’évolution des compétences des employés et la performance des entreprises. Ce projet vise à concevoir et développer une application web permettant la gestion complète des formations au sein du centre « Excellent Training » de la société « Green Building ».</p>
-        <p><b>Contexte :</b> La digitalisation des processus de formation est devenue incontournable pour les centres de formation modernes. Elle permet d’optimiser la gestion administrative, d’améliorer l’expérience utilisateur et de garantir la traçabilité des actions.</p>
-        <p><b>Problématique :</b> Comment centraliser, sécuriser et automatiser la gestion des formations, tout en offrant une interface intuitive à chaque acteur ?</p>
+                </div>
 
-        <h2 class="section-title" id="objectifs">2. Objectifs du Projet</h2>
-        <ul>
-            <li>Informatiser la gestion des formations, des participants, des formateurs et des statistiques.</li>
-            <li>Faciliter la planification, le suivi et l’évaluation des sessions de formation.</li>
-            <li>Offrir des droits adaptés à chaque type d’utilisateur (administrateur, responsable, simple utilisateur, formateur).</li>
-            <li>Garantir la sécurité des données et la conformité RGPD.</li>
-            <li>Permettre la génération automatisée de rapports et de statistiques détaillées.</li>
-        </ul>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-fr="Gestion des Formations" data-en="Training Management">Gestion des Formations</h3>
+                    <ul>
+                        <li data-fr="Catalogue de formations dynamique" data-en="Dynamic training catalog">Catalogue de formations dynamique</li>
+                        <li data-fr="Planification et réservation de salles" data-en="Scheduling and room booking">Planification et réservation de salles</li>
+                        <li data-fr="Suivi des participants en temps réel" data-en="Real-time participant tracking">Suivi des participants en temps réel</li>
+                        <li data-fr="Gestion des présences numérique" data-en="Digital attendance management">Gestion des présences numérique</li>
+                    </ul>
+                </div>
 
-        <h2 class="section-title" id="analyse">3. Analyse des Besoins</h2>
-        <h3 id="acteurs">Acteurs principaux</h3>
-        <ul>
-            <li><b>Administrateur</b> : Accès illimité, gestion des utilisateurs, domaines, structures, profils, et toutes les tâches des autres acteurs.</li>
-            <li><b>Responsable Centre</b> : Consultation et analyse des statistiques, validation des formations, suivi des indicateurs clés.</li>
-            <li><b>Simple Utilisateur</b> : Gestion des formateurs, formations et participants, consultation du catalogue, inscription aux sessions.</li>
-            <li><b>Formateur</b> : Animation des formations, gestion de la présence, évaluation des participants, accès aux ressources pédagogiques.</li>
-        </ul>
-        <h3 id="fonctionnalites">Principales fonctionnalités</h3>
-        <ul>
-            <li>Authentification et gestion des droits (JWT, Spring Security).</li>
-            <li>Gestion des utilisateurs et des rôles avec hiérarchisation des accès.</li>
-            <li>Gestion des structures, profils, domaines et catalogues de formation.</li>
-            <li>Gestion des formations (création, modification, ajout de participants, gestion des salles et plannings).</li>
-            <li>Gestion des participants et des formateurs (historique, progression, évaluations).</li>
-            <li>Gestion de la présence des participants par le formateur (émargement numérique, alertes d’absence).</li>
-            <li>Consultation, génération et filtrage des statistiques (tableaux de bord dynamiques).</li>
-            <li>Notifications par email et tableau de bord personnalisable.</li>
-        </ul>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-fr="Sécurité & Authentification" data-en="Security & Authentication">Sécurité & Authentification</h3>
+                    <ul>
+                        <li data-fr="Authentification JWT sécurisée" data-en="Secure JWT authentication">Authentification JWT sécurisée</li>
+                        <li data-fr="Spring Security intégré" data-en="Integrated Spring Security">Spring Security intégré</li>
+                        <li data-fr="Hiérarchisation des accès" data-en="Access hierarchy">Hiérarchisation des accès</li>
+                        <li data-fr="Conformité RGPD" data-en="GDPR compliance">Conformité RGPD</li>
+                    </ul>
+                </div>
 
-        <h2 class="section-title" id="architecture">4. Architecture technique</h2>
-     
-        <div class="archi-section">
-            <h3 id="env-materiel">Environnements de développement matériel</h3>
-            <ul>
-                <li><b>Premier PC :</b> Asus 10G<br>
-                    - Système d'exploitation : Windows 11<br>
-                    - Disque dur : 512 GO SSD<br>
-                    - RAM : 8 Go<br>
-                    - Processeur : Intel(R) Core(TM) i3-10110U
-                </li>
-                <li><b>Deuxième PC :</b> Gigabyte G5<br>
-                    - Système d'exploitation : Ubuntu 22.04<br>
-                    - Disque dur : 512 GO SSD<br>
-                    - RAM : 32 Go<br>
-                    - Processeur : Intel Core i5-12500H
-                </li>
-            </ul>
-        </div>
-        <div class="archi-section">
-            <h3 id="env-logiciel">Environnements de développement logiciel</h3>
-            <ul>
-                <li><b>Backend</b> : Spring Boot (Spring Web, Spring Data JPA, Lombok, etc.), sécurité assurée par Spring Security et authentification JWT.</li>
-                <li><b>Base de données</b> : PostgreSQL, schéma relationnel optimisé pour la gestion des entités et des relations.</li>
-                <li><b>Frontend</b> : React.js, interfaces responsives et dynamiques.</li>
-                <li><b>UI/UX</b> : Tailwind CSS et Material UI pour des interfaces modernes et ergonomiques.</li>
-                <li><b>Génération de données de test</b> : Faker.js, jeux de données réalistes pour la validation.</li>
-                
-            </ul>
-        </div>
-        <div class="archi-section">
-            <h3 id="logiciels-utilises">Les logiciels utilisés</h3>
-            <ul>
-                <li><b>Visual Studio Code</b> : Éditeur de code principal utilisé pour le développement, offrant des fonctionnalités avancées, des extensions et une interface intuitive.</li>
-                <li><b>Postman</b> : Outil de test et de validation des API, permettant de simuler des requêtes, d’automatiser des scénarios et d’assurer la fiabilité des échanges backend/frontend.</li>
-                <li><b>Git et GitHub</b> : Gestion du versionnement du code, sauvegarde, suivi des modifications et collaboration efficace entre les membres de l’équipe.</li>
-            </ul>
-        </div>
-        <p>Cette architecture modulaire et moderne permet d’assurer la sécurité, la maintenabilité, la performance et l’évolutivité de la solution, tout en facilitant l’ajout de nouvelles fonctionnalités selon les besoins futurs.</p>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-fr="Analytics & Reports" data-en="Analytics & Reports">Analytics & Reports</h3>
+                    <ul>
+                        <li data-fr="Tableaux de bord interactifs" data-en="Interactive dashboards">Tableaux de bord interactifs</li>
+                        <li data-fr="Statistiques en temps réel" data-en="Real-time statistics">Statistiques en temps réel</li>
+                        <li data-fr="Génération de rapports automatisée" data-en="Automated report generation">Génération de rapports automatisée</li>
+                        <li data-fr="Indicateurs de performance clés" data-en="Key performance indicators">Indicateurs de performance clés</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-        <h2 class="section-title" id="modelisation">5. Modélisation UML</h2>
-        <h3 id="usecase">5.1 Diagramme de cas d'utilisation</h3>
-        <p>Ce diagramme présente les interactions principales entre les acteurs et le système, illustrant les cas d’utilisation majeurs (gestion des utilisateurs, gestion des formations, consultation des statistiques, etc.).</p>
-        <img src="images/Diagramme%20Use%20Case%20UML.svg" alt="Diagramme Use Case UML" class="diagram">
+        <!-- Architecture Section -->
+        <section class="section" id="architecture">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Architecture Technique" data-en="Technical Architecture">Architecture Technique</h2>
+                <p class="section-subtitle" data-fr="Une architecture moderne, modulaire et évolutive" data-en="A modern, modular and scalable architecture">Une architecture moderne, modulaire et évolutive</p>
+            </div>
 
-        <h3 id="classes">5.2 Diagramme de classes</h3>
-        <p>Le diagramme de classes détaille la structure des entités (Utilisateur, Formation, Participant, etc.) et les relations entre elles. Il permet de visualiser l’organisation des données et les dépendances métiers.</p>
-        <img src="images/Diagramme%20de%20Classes.svg" alt="Diagramme de Classes" class="diagram">
+            <div class="architecture-grid">
+                <div class="arch-card">
+                    <h4><i class="fas fa-server"></i> <span data-fr="Backend" data-en="Backend">Backend</span></h4>
+                    <p data-fr="Spring Boot avec Spring Web, Spring Data JPA, et Lombok pour un développement rapide et maintenable. Sécurité assurée par Spring Security avec authentification JWT." data-en="Spring Boot with Spring Web, Spring Data JPA, and Lombok for fast and maintainable development. Security ensured by Spring Security with JWT authentication.">Spring Boot avec Spring Web, Spring Data JPA, et Lombok pour un développement rapide et maintenable. Sécurité assurée par Spring Security avec authentification JWT.</p>
+                </div>
 
-        <h3 id="sequence">5.3 Diagrammes de séquence</h3>
-        <p>Les diagrammes de séquence décrivent le déroulement temporel des interactions entre les acteurs et le système pour différents scénarios (inscription, gestion de la présence, génération de rapports, etc.).</p>
-        <b>Simple utilisateur</b>
-        <img src="images/Gestion%20par%20le%20simple%20utilisateur.svg" alt="Gestion par le simple utilisateur" class="diagram">
-        <b>Responsable centre</b>
-        <img src="images/Consultation%20et%20analyse%20par%20le%20responsable.svg" alt="Consultation et analyse par le responsable" class="diagram">
-        <b>Administrateur</b>
-        <img src="images/Gestion%20globale%20par%20l'administrateur.svg" alt="Gestion globale par l'administrateur" class="diagram">
-        <b>Formateur</b>
-        <img src="images/sequence_formateur.svg" alt="Séquence du formateur" class="diagram">
+                <div class="arch-card">
+                    <h4><i class="fas fa-database"></i> <span data-fr="Base de Données" data-en="Database">Base de Données</span></h4>
+                    <p data-fr="PostgreSQL avec schéma relationnel optimisé pour la gestion efficace des entités et des relations complexes entre formations, utilisateurs et participants." data-en="PostgreSQL with optimized relational schema for efficient management of entities and complex relationships between training, users and participants.">PostgreSQL avec schéma relationnel optimisé pour la gestion efficace des entités et des relations complexes entre formations, utilisateurs et participants.</p>
+                </div>
 
-        <h2 class="section-title" id="conclusion">6. Conclusion</h2>
-        <p>Ce projet offre une solution complète, moderne et évolutive pour la gestion de la formation professionnelle. Il permet d’automatiser les tâches, d’améliorer la traçabilité et la prise de décision, tout en garantissant la sécurité, la conformité et la simplicité d’utilisation. Des perspectives d’évolution incluent l’intégration de l’IA pour la recommandation de parcours, l’export PDF, et la gestion multi-centres.</p>
+                <div class="arch-card">
+                    <h4><i class="fab fa-react"></i> <span data-fr="Frontend" data-en="Frontend">Frontend</span></h4>
+                    <p data-fr="React.js pour des interfaces utilisateur dynamiques et responsives, avec Tailwind CSS et Material UI pour un design moderne et une expérience utilisateur optimale." data-en="React.js for dynamic and responsive user interfaces, with Tailwind CSS and Material UI for modern design and optimal user experience.">React.js pour des interfaces utilisateur dynamiques et responsives, avec Tailwind CSS et Material UI pour un design moderne et une expérience utilisateur optimale.</p>
+                </div>
 
-        <h2 class="section-title" id="annexes">Annexes : Captures d’écran</h2>
-        <div class="capture-block">
-            <h4>Page d'accueil</h4>
-            <img src="images/HomePage.png" alt="HomePage" class="diagram">
+                <div class="arch-card">
+                    <h4><i class="fas fa-tools"></i> <span data-fr="Outils de Développement" data-en="Development Tools">Outils de Développement</span></h4>
+                    <p data-fr="Visual Studio Code, Postman pour les tests API, Git/GitHub pour le versioning, et Faker.js pour la génération de données de test réalistes." data-en="Visual Studio Code, Postman for API testing, Git/GitHub for versioning, and Faker.js for realistic test data generation.">Visual Studio Code, Postman pour les tests API, Git/GitHub pour le versioning, et Faker.js pour la génération de données de test réalistes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UML Diagrams Section -->
+        <section class="section" id="diagrams">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Modélisation UML" data-en="UML Modeling">Modélisation UML</h2>
+                <p class="section-subtitle" data-fr="Conception et architecture détaillée du système" data-en="Detailed system design and architecture">Conception et architecture détaillée du système</p>
+            </div>
+
+            <div class="diagrams-grid">
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Diagramme de Cas d'Utilisation" data-en="Use Case Diagram">Diagramme de Cas d'Utilisation</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/Diagramme%20Use%20Case%20UML.svg" alt="Use Case Diagram" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/Diagramme%20Use%20Case%20UML.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Diagramme de Classes" data-en="Class Diagram">Diagramme de Classes</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/Diagramme%20de%20Classes.svg" alt="Class Diagram" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/Diagramme%20de%20Classes.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Séquence - Simple Utilisateur" data-en="Sequence - Simple User">Séquence - Simple Utilisateur</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/Gestion%20par%20le%20simple%20utilisateur.svg" alt="Simple User Sequence" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/Gestion%20par%20le%20simple%20utilisateur.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Séquence - Responsable" data-en="Sequence - Manager">Séquence - Responsable</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/Consultation%20et%20analyse%20par%20le%20responsable.svg" alt="Manager Sequence" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/Consultation%20et%20analyse%20par%20le%20responsable.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Séquence - Administrateur" data-en="Sequence - Administrator">Séquence - Administrateur</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/Gestion%20globale%20par%20l'administrateur.svg" alt="Administrator Sequence" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/Gestion%20globale%20par%20l\'administrateur.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4 data-fr="Séquence - Formateur" data-en="Sequence - Trainer">Séquence - Formateur</h4>
+                    </div>
+                    <div class="diagram-image-container">
+                        <img src="images/sequence_formateur.svg" alt="Trainer Sequence" class="diagram-image">
+                        <button class="open-image-btn" onclick="window.open('images/sequence_formateur.svg', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots Section -->
+        <section class="section" id="screenshots">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Captures d'Écran" data-en="Screenshots">Captures d'Écran</h2>
+                <p class="section-subtitle" data-fr="Aperçu des interfaces utilisateur développées" data-en="Overview of developed user interfaces">Aperçu des interfaces utilisateur développées</p>
+            </div>
+
+            <div class="screenshots-grid">
+                <div class="screenshot-card">
+                    <div class="screenshot-image-container">
+                        <img src="images/HomePage.png" alt="Home Page" class="screenshot-image">
+                        <button class="open-image-btn" onclick="window.open('images/HomePage.png', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Page d'Accueil" data-en="Home Page">Page d'Accueil</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-image-container">
+                        <img src="images/loginPage.png" alt="Login Page" class="screenshot-image">
+                        <button class="open-image-btn" onclick="window.open('images/loginPage.png', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Page de Connexion" data-en="Login Page">Page de Connexion</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-image-container">
+                        <img src="images/adminEspace.png" alt="Admin Dashboard" class="screenshot-image">
+                        <button class="open-image-btn" onclick="window.open('images/adminEspace.png', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Espace Administrateur" data-en="Admin Dashboard">Espace Administrateur</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <div class="screenshot-image-container">
+                        <img src="images/ResponsableEspace.png" alt="Manager Dashboard" class="screenshot-image">
+                        <button class="open-image-btn" onclick="window.open('images/ResponsableEspace.png', '_blank')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Espace Responsable" data-en="Manager Dashboard">Espace Responsable</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <img src="images/formateurEsapace.png" alt="Trainer Dashboard" class="screenshot-image">
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Espace Formateur" data-en="Trainer Dashboard">Espace Formateur</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <img src="images/userEspace.png" alt="User Dashboard" class="screenshot-image">
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Espace Utilisateur" data-en="User Dashboard">Espace Utilisateur</h4>
+                    </div>
+                </div>
+
+                <div class="screenshot-card">
+                    <img src="images/adduser.png" alt="Add User" class="screenshot-image">
+                    <div class="screenshot-info">
+                        <h4 class="screenshot-title" data-fr="Ajout d'Utilisateur" data-en="Add User">Ajout d'Utilisateur</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Goals Section -->
+        <section class="section" id="goals">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Objectifs du Projet" data-en="Project Goals">Objectifs du Projet</h2>
+                <p class="section-subtitle" data-fr="Les objectifs clés que nous avons atteints avec cette solution" data-en="The key objectives we achieved with this solution">Les objectifs clés que nous avons atteints avec cette solution</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 data-fr="Automatisation" data-en="Automation">Automatisation</h3>
+                    <p data-fr="Informatiser complètement la gestion des formations, participants, formateurs et statistiques pour éliminer les processus manuels et réduire les erreurs." data-en="Fully computerize the management of training, participants, trainers and statistics to eliminate manual processes and reduce errors.">Informatiser complètement la gestion des formations, participants, formateurs et statistiques pour éliminer les processus manuels et réduire les erreurs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 data-fr="Sécurité" data-en="Security">Sécurité</h3>
+                    <p data-fr="Garantir la sécurité des données sensibles avec un système d'authentification robuste et une conformité RGPD complète pour protéger les informations utilisateurs." data-en="Ensure the security of sensitive data with a robust authentication system and full GDPR compliance to protect user information.">Garantir la sécurité des données sensibles avec un système d'authentification robuste et une conformité RGPD complète pour protéger les informations utilisateurs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 data-fr="Analyses" data-en="Analytics">Analyses</h3>
+                    <p data-fr="Permettre la génération automatisée de rapports détaillés et de statistiques en temps réel pour faciliter la prise de décision stratégique." data-en="Enable automated generation of detailed reports and real-time statistics to facilitate strategic decision-making.">Permettre la génération automatisée de rapports détaillés et de statistiques en temps réel pour faciliter la prise de décision stratégique.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-fr="Expérience Utilisateur" data-en="User Experience">Expérience Utilisateur</h3>
+                    <p data-fr="Offrir des interfaces intuitives et des droits d'accès adaptés à chaque type d'utilisateur pour optimiser l'efficacité et la satisfaction." data-en="Provide intuitive interfaces and access rights adapted to each type of user to optimize efficiency and satisfaction.">Offrir des interfaces intuitives et des droits d'accès adaptés à chaque type d'utilisateur pour optimiser l'efficacité et la satisfaction.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section" id="team">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="L'Équipe" data-en="The Team">L'Équipe</h2>
+                <p class="section-subtitle" data-fr="Étudiants en ingénierie informatique passionnés par le développement" data-en="Computer engineering students passionate about development">Étudiants en ingénierie informatique passionnés par le développement</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Montassar Tayachi</h3>
+                    <p data-fr="Étudiant en 1ère année Ingénierie Informatique à l'Institut Supérieur d'Informatique (ISI) - Université de Tunis El Manar. Spécialisé en développement full-stack et architecture logicielle." data-en="1st year Computer Engineering student at the Higher Institute of Computer Science (ISI) - University of Tunis El Manar. Specialized in full-stack development and software architecture.">Étudiant en 1ère année Ingénierie Informatique à l'Institut Supérieur d'Informatique (ISI) - Université de Tunis El Manar. Spécialisé en développement full-stack et architecture logicielle.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Nermine Bouzidi</h3>
+                    <p data-fr="Étudiante en 1ère année Ingénierie Informatique à l'Institut Supérieur d'Informatique (ISI) - Université de Tunis El Manar. Expertise en conception UML et développement d'interfaces utilisateur." data-en="1st year Computer Engineering student at the Higher Institute of Computer Science (ISI) - University of Tunis El Manar. Expertise in UML design and user interface development.">Étudiante en 1ère année Ingénierie Informatique à l'Institut Supérieur d'Informatique (ISI) - Université de Tunis El Manar. Expertise en conception UML et développement d'interfaces utilisateur.</p>
+                </div>
+            </div>
+
+            <div class="cards-grid" style="margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon" style="margin: 0 auto 20px;">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 data-fr="Contexte Académique" data-en="Academic Context">Contexte Académique</h3>
+                    <p data-fr="Projet réalisé dans le cadre du cours de Base de Données en 1ère année d'Ingénierie Informatique - Classe 1ING4 - Année universitaire 2024/2025" data-en="Project carried out as part of the Database course in 1st year Computer Engineering - Class 1ING4 - Academic year 2024/2025">Projet réalisé dans le cadre du cours de Base de Données en 1ère année d'Ingénierie Informatique - Classe 1ING4 - Année universitaire 2024/2025</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 data-fr="Système de Gestion de Formation" data-en="Training Management System">Système de Gestion de Formation</h3>
+            <p data-fr="Projet académique - Institut Supérieur d'Informatique, Université de Tunis El Manar" data-en="Academic project - Higher Institute of Computer Science, University of Tunis El Manar">Projet académique - Institut Supérieur d'Informatique, Université de Tunis El Manar</p>
+            <p data-fr="Développé avec passion par Montassar Tayachi & Nermine Bouzidi" data-en="Developed with passion by Montassar Tayachi & Nermine Bouzidi">Développé avec passion par Montassar Tayachi & Nermine Bouzidi</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+            <p style="margin-top: 20px; opacity: 0.7; font-size: 14px;">
+                © 2024-2025 - <span data-fr="Tous droits réservés" data-en="All rights reserved">Tous droits réservés</span>
+            </p>
         </div>
-        <div class="capture-block">
-            <h4>Page de connexion</h4>
-            <img src="images/loginPage.png" alt="LoginPage" class="diagram">
-        </div>
-        <div class="capture-block">
-            <h4>Espace Administrateur</h4>
-            <img src="images/adminEspace.png" alt="Admin espace" class="diagram">
-        </div>
-        <div class="capture-block">
-            <h4>Espace Responsable</h4>
-            <img src="images/ResponsableEspace.png" alt="Responsable espace" class="diagram">
-        </div>
-        <div class="capture-block">
-            <h4>Espace Formateur</h4>
-            <img src="images/formateurEsapace.png" alt="Formateur espace" class="diagram">
-        </div>
-        <div class="capture-block">
-            <h4>Espace Utilisateur</h4>
-            <img src="images/userEspace.png" alt="User espace" class="diagram">
-        </div>
-        <div class="capture-block">
-            <h4>Ajout d'un utilisateur</h4>
-            <img src="images/adduser.png" alt="Ajouter un utilisateur" class="diagram">
-        </div>
-        <div class="annexes">
-            Annexes : diagrammes UML, extraits du cahier des charges, captures d’écran.
-        </div>
-    </main>
+    </footer>
+
+    <script>
+        let currentLanguage = 'fr';
+
+        function switchLanguage(lang) {
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update content
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-fr][data-en]').forEach(element => {
+                const text = element.getAttribute('data-' + lang);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+
+            // Store preference
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferred-language') || 'fr';
+            if (savedLang !== 'fr') {
+                document.querySelector(`[onclick="switchLanguage('${savedLang}')"]`).click();
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards and sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const elementsToAnimate = document.querySelectorAll('.card, .diagram-card, .screenshot-card, .arch-card');
+            
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
 </body>
 </html>
