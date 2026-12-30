@@ -4,35 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Training Management System - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d3b2e'/%3E%3Cpath d='M8 44V20h7l7 12 7-12h7v24' fill='none' stroke='%23eef2ea' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 20h18M49 20v24' fill='none' stroke='%23e0b04a' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d3b2e">
+<style>
+/* ===== Design system "the board" — tokens shared with montassartayachi.me ===== */
+:root {
+  --mask: #0d3b2e; --mask-deep: #0a2f25; --mask-raised: #114636;
+  --trace: #2f6b55; --silk: #eef2ea; --silk-dim: #a7c0b3;
+  --pad: #e0b04a; --pad-soft: #f0cf86; --fault: #f2a08e; --on-pad: #0a2f25;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--mask);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--trace) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--silk); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 800; line-height: .92; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.5rem; }
+p { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+button, input, select, textarea { font-family: inherit; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: var(--mask); color: var(--silk); border: 1px solid var(--trace); border-radius: .25rem; }
+@media (max-width: 640px) { table { display: block; max-width: 100%; overflow-x: auto; } code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; } }
+::selection { background: var(--pad); color: var(--on-pad); }
+:focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+.board-bar { border-bottom: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask); width: 100%; }
+.board-bar > div, .board-foot > div { box-sizing: border-box; width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.board-bar > div { min-height: 4rem; }
+.board-bar .board-name { font: 700 1.5rem/1 var(--display); letter-spacing: -0.025em; color: var(--silk); text-decoration: none; }
+.board-bar .board-name:hover { color: var(--pad); }
+.board-foot { border-top: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask-deep); width: 100%; position: relative; z-index: 1; text-align: left; }
+.board-foot > div { padding-block: 2rem; font: 400 .875rem/1.6 var(--sans); color: var(--silk-dim); }
+.board-foot a { display: inline-block; padding: .5rem 0; margin-left: 1.5rem; color: var(--silk); text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.board-foot a:first-child { margin-left: 0; }
+.board-foot a:hover { color: var(--pad); text-decoration-color: var(--pad); }
+@media (min-width: 768px) { .board-bar > div, .board-foot > div { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  :root { --mask: #fff; --mask-deep: #fff; --mask-raised: #f3f5f2; --trace: #9db3a9; --silk: #14211c; --silk-dim: #41534b; --pad: #7a5a12; --pad-soft: #7a5a12; --fault: #a03a24; --on-pad: #fff; color-scheme: light; }
+  body { background-image: none; }
+  .board-bar, .board-foot { display: none; }
+}
+/* ===== Page styles ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary: #667eea;
-            --primary-dark: #5a67d8;
-            --secondary: #764ba2;
-            --accent: #f093fb;
-            --bg-light: #f8fafc;
-            --bg-dark: #1a202c;
-            --text-dark: #2d3748;
-            --text-light: #718096;
-            --white: #ffffff;
-            --shadow: 0 10px 25px rgba(0,0,0,0.1);
-            --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
-            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            --gradient-light: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-        }
-
         body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-light);
-            color: var(--text-dark);
+            font-family: var(--sans);
+            background-color: var(--mask);
+            color: var(--silk);
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -43,9 +79,9 @@
             top: 20px;
             right: 20px;
             z-index: 1000;
-            background: var(--white);
+            background: var(--mask-deep);
             border-radius: 50px;
-            box-shadow: var(--shadow-light);
+            box-shadow: none;
             padding: 8px;
             display: flex;
             gap: 5px;
@@ -54,29 +90,29 @@
         .lang-btn {
             padding: 8px 16px;
             border: none;
-            border-radius: 25px;
+            border-radius: .25rem;
             cursor: pointer;
             font-weight: 500;
             font-size: 14px;
             transition: all 0.3s ease;
             background: transparent;
-            color: var(--text-light);
+            color: var(--silk-dim);
         }
 
         .lang-btn.active {
-            background: var(--gradient);
-            color: var(--white);
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            background: var(--pad);
+            color: var(--on-pad);
+            box-shadow: none;
         }
 
         .lang-btn:hover:not(.active) {
-            background: var(--gradient-light);
-            color: var(--primary);
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
+            color: var(--pad);
         }
 
         /* Hero Section */
         .hero {
-            background: var(--gradient);
+            background: var(--mask-deep);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -91,7 +127,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="300" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="color-mix(in oklab, var(--trace) 22%, transparent)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="300" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center;
             background-size: cover;
             opacity: 0.3;
         }
@@ -101,31 +137,28 @@
             margin: 0 auto;
             padding: 0 20px;
             text-align: center;
-            color: var(--white);
+            color: var(--silk);
             position: relative;
             z-index: 2;
         }
 
         .project-badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
+            background: transparent;
+            backdrop-filter: none;
             padding: 8px 20px;
-            border-radius: 25px;
+            border-radius: .25rem;
             font-size: 14px;
             font-weight: 500;
             margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--trace);
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 700;
             margin-bottom: 20px;
-            background: linear-gradient(45deg, #fff, rgba(255,255,255,0.8));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-text-fill-color: currentcolor; color: var(--silk);
         }
 
         .hero-subtitle {
@@ -166,26 +199,26 @@
         }
 
         .btn-primary {
-            background: var(--white);
-            color: var(--primary);
-            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+            background: var(--pad);
+            color: var(--on-pad);
+            box-shadow: none;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255,255,255,0.4);
+            box-shadow: none;
         }
 
         .btn-outline {
             background: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255,255,255,0.5);
+            color: var(--silk);
+            border: 2px solid var(--trace);
         }
 
         .btn-outline:hover {
-            background: var(--white);
-            color: var(--primary);
-            border-color: var(--white);
+            background: var(--mask-deep);
+            color: var(--pad);
+            border-color: var(--trace);
         }
 
         .tech-stack {
@@ -200,11 +233,11 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
+            background: transparent;
+            backdrop-filter: none;
             padding: 10px 20px;
-            border-radius: 25px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: .25rem;
+            border: 1px solid var(--trace);
             font-size: 14px;
             font-weight: 500;
         }
@@ -229,15 +262,12 @@
             font-size: 2.5rem;
             font-weight: 700;
             margin-bottom: 15px;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-text-fill-color: currentcolor; color: var(--silk);
         }
 
         .section-subtitle {
             font-size: 1.2rem;
-            color: var(--text-light);
+            color: var(--silk-dim);
             max-width: 600px;
             margin: 0 auto;
         }
@@ -251,12 +281,12 @@
         }
 
         .card {
-            background: var(--white);
-            border-radius: 20px;
+            background: var(--mask-deep);
+            border-radius: .25rem;
             padding: 30px;
-            box-shadow: var(--shadow-light);
+            box-shadow: none;
             transition: all 0.3s ease;
-            border: 1px solid rgba(102, 126, 234, 0.1);
+            border: 1px solid var(--trace);
             position: relative;
             overflow: hidden;
         }
@@ -268,36 +298,36 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: var(--gradient);
+            background: var(--pad);
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         .card-icon {
             width: 60px;
             height: 60px;
-            background: var(--gradient-light);
-            border-radius: 15px;
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
+            border-radius: .25rem;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 20px;
             font-size: 24px;
-            color: var(--primary);
+            color: var(--pad);
         }
 
         .card h3 {
             font-size: 1.4rem;
             font-weight: 600;
             margin-bottom: 15px;
-            color: var(--text-dark);
+            color: var(--silk);
         }
 
         .card p {
-            color: var(--text-light);
+            color: var(--silk-dim);
             line-height: 1.6;
         }
 
@@ -308,8 +338,8 @@
 
         .card li {
             padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-            color: var(--text-light);
+            border-bottom: 1px solid var(--trace);
+            color: var(--silk-dim);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -321,7 +351,7 @@
 
         .card li::before {
             content: '✓';
-            color: var(--primary);
+            color: var(--pad);
             font-weight: bold;
         }
 
@@ -333,15 +363,15 @@
         }
 
         .arch-card {
-            background: var(--white);
-            border-radius: 20px;
+            background: var(--mask-deep);
+            border-radius: .25rem;
             padding: 30px;
-            box-shadow: var(--shadow-light);
-            border-left: 5px solid var(--primary);
+            box-shadow: none;
+            border-left: 5px solid var(--pad);
         }
 
         .arch-card h4 {
-            color: var(--primary);
+            color: var(--silk);
             font-size: 1.2rem;
             margin-bottom: 15px;
             display: flex;
@@ -357,27 +387,27 @@
         }
 
         .diagram-card {
-            background: var(--white);
-            border-radius: 20px;
+            background: var(--mask-deep);
+            border-radius: .25rem;
             overflow: hidden;
-            box-shadow: var(--shadow-light);
+            box-shadow: none;
             transition: all 0.3s ease;
             position: relative;
         }
 
         .diagram-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         .diagram-header {
             padding: 20px;
-            background: var(--gradient-light);
-            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            background: color-mix(in oklab, var(--trace) 22%, transparent);
+            border-bottom: 1px solid var(--trace);
         }
 
         .diagram-header h4 {
-            color: var(--primary);
+            color: var(--silk);
             font-weight: 600;
             margin: 0;
         }
@@ -401,8 +431,8 @@
             position: absolute;
             bottom: 10px;
             right: 10px;
-            background: rgba(102, 126, 234, 0.8);
-            color: white;
+            background: var(--pad);
+            color: var(--on-pad);
             border: none;
             border-radius: 50%;
             width: 40px;
@@ -420,8 +450,8 @@
         }
 
         .open-image-btn:hover {
-            background: var(--primary);
-            transform: scale(1.1);
+            background: var(--pad);
+            transform: scale(1.1); color: var(--on-pad);
         }
 
         /* Screenshots */
@@ -432,17 +462,17 @@
         }
 
         .screenshot-card {
-            background: var(--white);
-            border-radius: 15px;
+            background: var(--mask-deep);
+            border-radius: .25rem;
             overflow: hidden;
-            box-shadow: var(--shadow-light);
+            box-shadow: none;
             transition: all 0.3s ease;
             position: relative;
         }
 
         .screenshot-card:hover {
             transform: scale(1.05);
-            box-shadow: var(--shadow);
+            box-shadow: none;
         }
 
         .screenshot-image-container {
@@ -465,7 +495,7 @@
 
         .screenshot-title {
             font-weight: 600;
-            color: var(--text-dark);
+            color: var(--silk);
             margin: 0;
         }
 
@@ -480,23 +510,20 @@
         .stat-card {
             text-align: center;
             padding: 30px;
-            background: var(--white);
-            border-radius: 20px;
-            box-shadow: var(--shadow-light);
+            background: var(--mask-deep);
+            border-radius: .25rem;
+            box-shadow: none;
         }
 
         .stat-number {
             font-size: 2.5rem;
             font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
+            -webkit-text-fill-color: currentcolor;
+            display: block; color: var(--silk);
         }
 
         .stat-label {
-            color: var(--text-light);
+            color: var(--silk-dim);
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -505,8 +532,8 @@
 
         /* Footer */
         .footer {
-            background: var(--text-dark);
-            color: var(--white);
+            background: var(--mask-raised);
+            color: var(--silk);
             text-align: center;
             padding: 40px 20px;
         }
@@ -526,19 +553,19 @@
         .social-link {
             width: 45px;
             height: 45px;
-            background: var(--primary);
+            background: var(--mask-raised);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
+            color: var(--silk);
             text-decoration: none;
             transition: all 0.3s ease;
         }
 
         .social-link:hover {
             transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: none;
         }
 
         /* Responsive */
@@ -596,9 +623,14 @@
         html {
             scroll-behavior: smooth;
         }
-    </style>
+    
+.hero::before { display: none; }
+
+</style>
 </head>
 <body>
+<div class="board-bar"><div><a class="board-name" href="https://montassartayachi.me/">Montassar Tayachi</a></div></div>
+
     <!-- Language Selector -->
     <div class="language-selector">
         <button class="lang-btn active" onclick="switchLanguage('fr')">FR</button>
@@ -991,9 +1023,9 @@
                 </div>
             </div>
 
-            <div class="cards-grid" style="margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                <div class="card" style="text-align: center;">
-                    <div class="card-icon" style="margin: 0 auto 20px;">
+            <div class="cards-grid" style="margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto">
+                <div class="card" style="text-align: center">
+                    <div class="card-icon" style="margin: 0 auto 20px">
                         <i class="fas fa-university"></i>
                     </div>
                     <h3 data-fr="Contexte Académique" data-en="Academic Context">Contexte Académique</h3>
@@ -1022,7 +1054,7 @@
                 </a>
             </div>
             
-            <p style="margin-top: 20px; opacity: 0.7; font-size: 14px;">
+            <p style="margin-top: 20px; opacity: 0.7; font-size: 14px">
                 © 2024-2025 - <span data-fr="Tous droits réservés" data-en="All rights reserved">Tous droits réservés</span>
             </p>
         </div>
@@ -1103,5 +1135,6 @@
             });
         });
     </script>
+<div class="board-foot" role="contentinfo"><div><span>Montassar Tayachi</span><span><a href="https://montassartayachi.me/#projects">Tous les projets</a><a href="https://github.com/MontassarTayachi/savoirX">Code source</a></span></div></div>
 </body>
 </html>
